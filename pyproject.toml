@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comunication-algorithms-poc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "vllm>=0.35.0",
+]
+
+[project.entry-points."vllm.general_plugins"]
+communication-algorithms-poc = "communication_algorithms_poc:register"
+
+[tool.setuptools.packages.find]
+include = ["communication_algorithms_poc*"]
